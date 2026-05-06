@@ -1,0 +1,28 @@
+extract_features.py
+用于生成梅尔频谱图的脚本，生成文件在"E:\music_train\mel_features"
+
+music_dataset.py
+定义CNN模型，不用动也不敢动，因为我也不知道为什么文件获取路径更改后报错和这个文件有关，要把这个文件删除然后再把代码一模一样复制进去才能解决，反正很抽象
+
+model_cnn.py
+核心文件，用于训练和生成模型（pth文件），路径为"E:\train_output\cnn_model.pth"
+
+predict.py
+展示用文件，展示模型训练成果，预测音乐种类，需要预测文件需改名"test.mp3"，路径为"E:\train_output\music_test\test.mp3"
+
+utils.py
+存放数据增强函数
+
+check_duplicates.py
+用来检查训练集有没有重复音频文件，和项目本身无关
+
+Spectrum_viewing.py
+用于查看频谱图，由python内部库生成，和项目本身无关
+
+参数	      当前值	    建议调整	        说明
+lr	            1e-3	    1e-4 ~ 5e-4	    小数据集训练更平稳
+Epoch	        10	         30~50	        增加训练轮数，充分训练
+Dropout	        0.3	        0.2~0.5	        适当调整防止过拟合或提高学习能力
+Conv 通道	    16→32→64	8→16→32 或 16→32	小数据集更稳定
+Batch size	    16	        8~16	        小 batch 对小数据集更有利
+输入时间维度	1292	裁剪/下采样到 512~1024	减少 FC 参数，训练更稳定
